@@ -1,0 +1,46 @@
+diff --git a/octomap/CMakeLists.txt b/octomap/CMakeLists.txt
+index 59671e8..c251321 100644
+--- a/octomap/CMakeLists.txt
++++ b/octomap/CMakeLists.txt
+@@ -135,7 +135,7 @@ configure_package_config_file(
+ write_basic_package_version_file(
+     "${CMAKE_CURRENT_BINARY_DIR}/octomap-config-version.cmake"
+     VERSION ${OCTOMAP_VERSION}
+-    COMPATIBILITY SameMinorVersion
++    COMPATIBILITY AnyNewerVersion
+ )
+ export(
+     TARGETS octomath octomap
+@@ -172,7 +172,7 @@ configure_package_config_file(
+ write_basic_package_version_file(
+     "${CMAKE_CURRENT_BINARY_DIR}/InstallFiles/octomap-config-version.cmake"
+     VERSION ${OCTOMAP_VERSION}
+-    COMPATIBILITY SameMinorVersion
++    COMPATIBILITY AnyNewerVersion
+ )
+ install(
+     FILES
+diff --git a/octomap/octomap-config.cmake.in b/octomap/octomap-config.cmake.in
+index 0549084..ebca8b5 100644
+--- a/octomap/octomap-config.cmake.in
++++ b/octomap/octomap-config.cmake.in
+@@ -39,3 +39,19 @@ set(octomap_VERSION "${OCTOMAP_VERSION}")
+ set(octomap_LIBRARIES "${OCTOMAP_LIBRARIES}")
+ 
+ include(${CMAKE_CURRENT_LIST_DIR}/octomap-targets.cmake)
++
++# conda-forge: keep the OctoMap 1.x CMake interface working for existing
++# consumers (find_package(octomap 1.x), the plain octomap/octomath targets,
++# OCTOMAP_INCLUDE_DIRS and OCTOMAP_LIBRARY_DIRS), which 2.0 dropped.
++if(NOT TARGET octomap)
++  add_library(octomap INTERFACE IMPORTED)
++  set_target_properties(octomap PROPERTIES INTERFACE_LINK_LIBRARIES octomap::octomap)
++endif()
++if(NOT TARGET octomath)
++  add_library(octomath INTERFACE IMPORTED)
++  set_target_properties(octomath PROPERTIES INTERFACE_LINK_LIBRARIES octomap::octomath)
++endif()
++get_target_property(OCTOMAP_INCLUDE_DIRS octomap::octomap INTERFACE_INCLUDE_DIRECTORIES)
++set(OCTOMAP_LIBRARY_DIRS "${PACKAGE_PREFIX_DIR}/lib")
++set(octomap_INCLUDE_DIRS "${OCTOMAP_INCLUDE_DIRS}")
++set(octomap_LIBRARY_DIRS "${OCTOMAP_LIBRARY_DIRS}")

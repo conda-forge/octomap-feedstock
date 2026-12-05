@@ -18,9 +18,14 @@ source:
     # Restore the ament index marker for ROS 2 that 2.0.0 stopped installing (#27);
     # remove once an OctoMap release includes https://github.com/OctoMap/octomap/pull/451
     - 0002-restore-the-ament-index-marker.patch
+    # Keep find_package(octomap 1.x), the plain octomap/octomath targets and
+    # OCTOMAP_INCLUDE_DIRS working: 2.0 dropped them, so consumers such as fcl,
+    # coal and dartsim fail to link or silently build without OctoMap. Remove
+    # once fcl, coal and DART releases use the OctoMap 2 CMake interface.
+    - 0003-keep-the-1x-cmake-interface.patch
 
 build:
-  number: 0
+  number: 1
   script:
     - if: unix
       then: bash "${RECIPE_DIR}/build.sh"
