@@ -12,12 +12,6 @@ source:
   url: https://github.com/OctoMap/${{ name }}/archive/v${{ version }}.tar.gz
   sha256: b3bbadf9ee9f05792d08f626dd0e784489fdad662eb2fbf311683241706bf60f
   patches:
-    # Free the root node when deleteNode() removes the last node (#27);
-    # remove once an OctoMap release includes https://github.com/OctoMap/octomap/pull/450
-    - 0001-free-the-root-node-in-deleteNode.patch
-    # Restore the ament index marker for ROS 2 that 2.0.0 stopped installing (#27);
-    # remove once an OctoMap release includes https://github.com/OctoMap/octomap/pull/451
-    - 0002-restore-the-ament-index-marker.patch
     # Keep find_package(octomap 1.x), the plain octomap/octomath targets and
     # OCTOMAP_INCLUDE_DIRS working: 2.0 dropped them, so consumers such as fcl,
     # coal and dartsim fail to link or silently build without OctoMap. Remove
